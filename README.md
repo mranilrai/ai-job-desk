@@ -3,7 +3,7 @@
 A photo or PDF from a customer becomes a repair job, with a person approving each step.
 
 **Status:** steps 1 and 2 of the [plan](docs/plan.md) are built and tested locally. Nothing is deployed
-yet, and the accuracy of step 2 has not been measured yet.
+yet.
 How the code works: [docs/walkthrough.md](docs/walkthrough.md).
 
 ## Run the API
@@ -35,3 +35,20 @@ Measure the accuracy on the 30 made-up samples (this uses the real Claude and co
 ```bash
 cd api && .venv/bin/python -m evals.score
 ```
+
+### Result on 2026-12-25
+
+| Measure | Result |
+|---|---|
+| Fields right | 269 of 270 (99.6%) |
+| Samples with every field right | 29 of 30 |
+| Unclear fields flagged for a person | 15 of 15 |
+| Wrong values | 0 |
+| Middle reading time | 2.7 seconds |
+| Cost of the run | about $0.43 for 30 files, from the tokens used |
+
+The one miss was an extra flag: the customer did not know if the boiler or the thermostat was broken.
+
+**Limits:** this is one run on 30 invented files made by a script, with clean handwriting fonts. Of the
+270 fields, 52 were empty in the file, which is easier. Real photos will be harder. Details are in
+[api/evals/result.json](api/evals/result.json).

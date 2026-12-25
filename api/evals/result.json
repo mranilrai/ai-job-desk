@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-25",
+  "models": {
+    "claude-opus-5-6": 30
+  },
+  "samples": 30,
+  "samples_all_right": 29,
+  "fields_right": "269 of 270",
+  "fields_right_percent": 99.6,
+  "results": {
+    "right": 269,
+    "extra flag": 1
+  },
+  "right_by_field": {
+    "customer_name": "30 of 30",
+    "phone": "30 of 30",
+    "email": "30 of 30",
+    "address": "30 of 30",
+    "appliance": "29 of 30",
+    "make_model": "30 of 30",
+    "problem": "30 of 30",
+    "urgency": "30 of 30",
+    "preferred_visit": "30 of 30"
+  },
+  "median_seconds": 2.7,
+  "input_tokens": 89017,
+  "output_tokens": 3759,
+  "not_right": {
+    "12-typed.pdf": {
+      "appliance": {
+        "result": "extra flag",
+        "read": "boiler or thermostat"
+      }
+    }
+  }
+}
