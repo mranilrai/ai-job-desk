@@ -31,3 +31,8 @@ jobs:
       - run: ruff format --check .
       - run: pytest
       - run: docker build -t ai-job-desk-api .
+      - name: The image has everything the app needs
+        run: >-
+          docker run --rm -e DATABASE_URL=postgresql+psycopg://x@localhost/x
+          -e JWT_SECRET=only-for-this-check-xxxxxxxxxxxxxxxxxxxx
+          ai-job-desk-api python -c "import app.main"

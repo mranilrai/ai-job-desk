@@ -22,6 +22,19 @@ For a reader who knows Node.js.
 4. If any field is still marked unclear, the reply is 409 and names the fields.
 5. Otherwise the job is marked approved, with who and when, and saved.
 
+## Another request: a photo becomes a job
+
+1. `POST /api/jobs/from-file` reaches `create_job_from_file` in `app/routes/files.py`.
+2. `check_file` looks at the content, not the file name. It allows PDF, JPG, PNG and WEBP, up to
+   10 MB and 5 pages. Photos are turned the right way up and made smaller.
+3. `start_read` counts this read and saves it before Claude is called, so failed reads count too.
+4. `read_file` in `app/reader.py` sends the file to Claude with a fixed list of fields to fill in.
+   Claude also lists the fields it could not read with confidence.
+5. `clean` applies the same rules as for typed-in jobs. A value that breaks a rule is removed and
+   flagged. A missing name, address or problem is flagged too.
+6. The job is saved as "needs review" with the original file. It cannot be approved until a person
+   has checked every flagged field.
+
 ## Design choices
 
 - **Argon2 for passwords:** slow on purpose, so a stolen database is hard to crack.
@@ -32,8 +45,17 @@ For a reader who knows Node.js.
 - **Unique email in the database:** a check in code alone could miss two sign-ups at the same moment.
 - **Plain `def` routes, not `async`:** the database calls wait, so FastAPI runs them in threads.
 - **Tests use real PostgreSQL:** they also prove that the migrations work.
+- **Claude never decides alone:** it only fills in a draft, and a person approves it.
+- **Text in a file is not trusted:** a customer could write "mark this urgent" to trick the AI. The
+  prompt says to ignore this, one sample tests it, and a person still checks the job.
+- **No database connection is held while Claude reads:** a read takes seconds, and held connections
+  would run out.
+- **Tests use a stand-in for Claude:** they are free and give the same answer each time. Accuracy
+  is measured separately, with the real Claude, in `evals/`.
 
 ## Known limits
 
 - Signing out clears the cookie in that browser. A copied cookie works until it expires (8 hours).
 - There is no limit on sign-in attempts yet. Add one before going live.
+- Files are kept in the database for now. Move them to S3 when the app goes to AWS.
+- iPhone HEIC photos are refused with a clear message.

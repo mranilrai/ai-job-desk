@@ -7,11 +7,12 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.routes import auth, jobs
+from app.routes import auth, files, jobs
 
 app = FastAPI(title="AI job desk")
 app.include_router(auth.router)
 app.include_router(jobs.router)
+app.include_router(files.router)
 
 
 @app.get("/api/health")

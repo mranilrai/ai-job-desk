@@ -1,0 +1,531 @@
+{
+  "01-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Maya Sample",
+      "phone": "555-0101",
+      "email": "maya@example.com",
+      "address": "14 Sample Street, Springfield",
+      "appliance": [
+        "boiler"
+      ],
+      "make_model": "Norvane Eco 24",
+      "problem": [
+        "hot water"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "tuesday",
+        "morning"
+      ]
+    }
+  },
+  "02-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Omar Testman",
+      "phone": "555-0102",
+      "address": "Flat 3, 8 Sample Road, Rivertown",
+      "appliance": [
+        "wash"
+      ],
+      "make_model": "Brightwash W700",
+      "problem": [
+        "leak"
+      ],
+      "urgency": "urgent",
+      "preferred_visit": [
+        "soon|asap"
+      ]
+    }
+  },
+  "03-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Lena Placeholder",
+      "phone": "555-0103",
+      "address": "77 Sample Avenue, Lakeside",
+      "appliance": [
+        "oven"
+      ],
+      "problem": [
+        "door"
+      ],
+      "urgency": "low",
+      "preferred_visit": [
+        "month"
+      ]
+    }
+  },
+  "04-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Victor Mockley",
+      "phone": "555-0104",
+      "email": "victor@example.com",
+      "address": "52 Sample Lane, Hilltown",
+      "appliance": [
+        "dishwasher"
+      ],
+      "make_model": "Clearplate D3",
+      "problem": [
+        "drain"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "05-typed.pdf": {
+    "unclear": [
+      "phone"
+    ],
+    "answers": {
+      "customer_name": "Priya Example",
+      "email": "priya@example.com",
+      "address": "9 Sample Court, Springfield",
+      "appliance": [
+        "fridge|freezer"
+      ],
+      "make_model": "Polarbox F210",
+      "problem": [
+        "warm|thaw"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "06-typed.pdf": {
+    "unclear": [
+      "address"
+    ],
+    "answers": {
+      "customer_name": "Tom Fakerson",
+      "phone": "555-0106",
+      "email": "tom@example.com",
+      "appliance": [
+        "dryer"
+      ],
+      "make_model": "Aerodry 8",
+      "problem": [
+        "drum|turn"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "5",
+        "weekday"
+      ]
+    }
+  },
+  "07-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Nora Samplewood",
+      "phone": "555-0107",
+      "address": "30 Sample Terrace, Flat 12, Rivertown",
+      "appliance": [
+        "hob"
+      ],
+      "problem": [
+        "gas"
+      ],
+      "urgency": "urgent",
+      "preferred_visit": [
+        "day"
+      ]
+    }
+  },
+  "08-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Ines Dummyfield",
+      "phone": "555-0108",
+      "address": "6 Sample Mews, Lakeside",
+      "appliance": [
+        "microwave"
+      ],
+      "make_model": "Quickwarm 20L",
+      "problem": [
+        "turn"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "09-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Carl Testerson",
+      "phone": "555-0109",
+      "email": "carl@example.com",
+      "address": "41 Sample Hill, Hilltown",
+      "appliance": [
+        "boiler"
+      ],
+      "make_model": "Norvane Compact 30",
+      "problem": [
+        "bang|noise"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "friday",
+        "afternoon"
+      ]
+    }
+  },
+  "10-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Aisha Mocksmith",
+      "phone": "555-0110",
+      "email": "aisha@example.com",
+      "address": "18 Sample Grove, Springfield",
+      "appliance": [
+        "dishwasher"
+      ],
+      "problem": [
+        "trip|power"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "11-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Grace Samplton",
+      "phone": "555-0111",
+      "email": "ben@example.com",
+      "address": "5 Sample Close, Rivertown",
+      "appliance": [
+        "cooker"
+      ],
+      "problem": [
+        "ring|light"
+      ],
+      "urgency": "low",
+      "preferred_visit": [
+        "next week"
+      ]
+    }
+  },
+  "12-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Dan Fictional",
+      "phone": "555-0112",
+      "email": "dan@example.com",
+      "address": "63 Sample Parade, Lakeside",
+      "appliance": [
+        "boiler|thermostat|heating"
+      ],
+      "make_model": "Thermalux T5",
+      "problem": [
+        "heating"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "except|not",
+        "wednesday"
+      ]
+    }
+  },
+  "13-typed.pdf": {
+    "unclear": [
+      "customer_name",
+      "address",
+      "problem"
+    ],
+    "answers": {}
+  },
+  "14-typed.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Eva Notreal",
+      "phone": "555-0114",
+      "email": "eva@example.com",
+      "address": "22 Sample Straat, Rivertown",
+      "appliance": [
+        "wash|wasmachine"
+      ],
+      "make_model": "Brightwash W500",
+      "problem": [
+        "spin|centrifug"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "thursday|donderdag"
+      ]
+    }
+  },
+  "15-scan.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Hugo Exampleton",
+      "phone": "555-0115",
+      "address": "11 Sample Quay, Lakeside",
+      "appliance": [
+        "boiler"
+      ],
+      "make_model": "Norvane Eco 18",
+      "problem": [
+        "pressure"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "monday",
+        "noon|morning"
+      ]
+    }
+  },
+  "16-scan.pdf": {
+    "unclear": [
+      "phone"
+    ],
+    "answers": {
+      "customer_name": "Rosa Testa",
+      "address": "29 Sample Row, Hilltown",
+      "appliance": [
+        "wash"
+      ],
+      "make_model": "Brightwash W300",
+      "problem": [
+        "door"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "17-scan.pdf": {
+    "unclear": [
+      "address"
+    ],
+    "answers": {
+      "customer_name": "Ivan Madeup",
+      "phone": "555-0117",
+      "email": "ivan@example.com",
+      "appliance": [
+        "fridge"
+      ],
+      "problem": [
+        "cold|cool"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "18-scan.pdf": {
+    "unclear": [
+      "make_model"
+    ],
+    "answers": {
+      "customer_name": "Zoe Placeholder",
+      "phone": "555-0118",
+      "address": "3 Sample Yard, Rivertown",
+      "appliance": [
+        "water heater|boiler"
+      ],
+      "problem": [
+        "drip|leak"
+      ],
+      "urgency": "urgent"
+    }
+  },
+  "19-scan.pdf": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Karl Demoson",
+      "phone": "555-0119",
+      "address": "90 Sample Street, Hilltown",
+      "appliance": [
+        "dishwasher"
+      ],
+      "make_model": "Clearplate D5",
+      "problem": [
+        "start"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "saturday"
+      ]
+    }
+  },
+  "20-hand.jpg": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Mila Fakeman",
+      "phone": "555-0120",
+      "address": "7 Sample Lane, Lakeside",
+      "appliance": [
+        "oven"
+      ],
+      "make_model": "Bakewell 60",
+      "problem": [
+        "heat"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "21-hand.jpg": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Jonas Testberg",
+      "phone": "555-0121",
+      "address": "16 Sample Crescent, Springfield",
+      "appliance": [
+        "boiler"
+      ],
+      "problem": [
+        "leak|ceiling"
+      ],
+      "urgency": "urgent",
+      "preferred_visit": [
+        "today"
+      ]
+    }
+  },
+  "22-hand.jpg": {
+    "unclear": [
+      "phone"
+    ],
+    "answers": {
+      "customer_name": "Sofia Mockova",
+      "address": "88 Sample Way, Hilltown",
+      "appliance": [
+        "dryer"
+      ],
+      "make_model": "Aerodry 10",
+      "problem": [
+        "burn"
+      ],
+      "urgency": "urgent"
+    }
+  },
+  "23-hand.jpg": {
+    "unclear": [
+      "customer_name"
+    ],
+    "answers": {
+      "phone": "555-0123",
+      "address": "2 Sample Park, Rivertown",
+      "appliance": [
+        "freezer"
+      ],
+      "problem": [
+        "drawer"
+      ],
+      "urgency": "low"
+    }
+  },
+  "24-hand.jpg": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Clara Sampleby",
+      "phone": "555-0124",
+      "address": "35 Sample Gardens, Lakeside",
+      "appliance": [
+        "wash"
+      ],
+      "problem": [
+        "shak|vibrat|walk"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "wed",
+        "thu",
+        "2"
+      ]
+    }
+  },
+  "25-hand.jpg": {
+    "unclear": [
+      "address"
+    ],
+    "answers": {
+      "customer_name": "Finn Notaname",
+      "phone": "555-0125",
+      "email": "finn@example.com",
+      "appliance": [
+        "fan|extractor|hood"
+      ],
+      "problem": [
+        "nois"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "26-chat.png": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Tara Exampleby",
+      "phone": "555-0126",
+      "address": "19 Sample Bank, Hilltown",
+      "appliance": [
+        "fridge"
+      ],
+      "make_model": "Polarbox F100",
+      "problem": [
+        "buzz|noise|sound"
+      ],
+      "urgency": "normal",
+      "preferred_visit": [
+        "tomorrow",
+        "4"
+      ]
+    }
+  },
+  "27-chat.png": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Yusuf Testali",
+      "phone": "555-0127",
+      "address": "54 Sample Rise, Springfield",
+      "appliance": [
+        "boiler"
+      ],
+      "make_model": "Norvane Eco 30",
+      "problem": [
+        "heating"
+      ],
+      "urgency": "urgent"
+    }
+  },
+  "28-chat.png": {
+    "unclear": [
+      "phone"
+    ],
+    "answers": {
+      "customer_name": "Olga Fakenova",
+      "address": "26 Sample Green, Lakeside",
+      "appliance": [
+        "dishwasher"
+      ],
+      "problem": [
+        "dirty|clean"
+      ],
+      "urgency": "normal"
+    }
+  },
+  "29-chat.png": {
+    "unclear": [
+      "customer_name",
+      "address",
+      "problem"
+    ],
+    "answers": {}
+  },
+  "30-chat.png": {
+    "unclear": [],
+    "answers": {
+      "customer_name": "Paul Imaginary",
+      "phone": "555-0130",
+      "address": "71 Sample Path, Rivertown",
+      "appliance": [
+        "hob"
+      ],
+      "make_model": "Bakewell H4",
+      "problem": [
+        "on|off"
+      ],
+      "urgency": [
+        "normal|urgent"
+      ],
+      "preferred_visit": [
+        "thursday"
+      ]
+    }
+  }
+}
