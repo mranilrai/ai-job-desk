@@ -2,8 +2,8 @@
 
 A photo or PDF from a customer becomes a repair job, with a person approving each step.
 
-**Status:** steps 1 and 2 of the [plan](docs/plan.md) are built and tested locally. Nothing is deployed
-yet.
+**Status:** the API, the file reading and the dashboard (steps 1 to 3 of the [plan](docs/plan.md)) work
+locally. The map still needs a Google Maps key, and nothing is deployed yet.
 How the code works: [docs/walkthrough.md](docs/walkthrough.md).
 
 ## Run the API
@@ -24,6 +24,20 @@ cp .env.example .env          # then fill in JWT_SECRET
 ```
 
 Try it at http://localhost:8000/docs. Run the tests with `.venv/bin/pytest`.
+
+## Run the dashboard
+
+Needs Node.js 24, with the API running.
+
+```bash
+cd web
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3100 and choose "Try the demo". Each visitor gets a private copy of the sample
+jobs, which is deleted after a day.
 
 ## Read photos and PDFs
 

@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.db import get_db
+from app.demo import TooManyDemos, create_demo
 from app.models import Company, User
 from app.schemas import SignIn, SignUp, UserOut
 from app.security import (
@@ -22,7 +23,12 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
 def user_out(user: User) -> UserOut:
-    return UserOut(id=user.id, email=user.email, company_name=user.company.name)
+    return UserOut(
+        id=user.id,
+        email=user.email,
+        company_name=user.company.name,
+        is_demo=user.company.is_demo,
+    )
 
 
 @router.post("/sign-up", status_code=201)
@@ -52,6 +58,17 @@ def sign_in(
     user = db.scalar(select(User).where(User.email == body.email.lower()))
     if not password_matches(body.password, user.password_hash if user else None):
         raise HTTPException(401, "Wrong email or password.")
+    set_session_cookie(response, user.id)
+    return user_out(user)
+
+
+@router.post("/demo", status_code=201)
+def start_demo(response: Response, db: Annotated[Session, Depends(get_db)]) -> UserOut:
+    """Gives a visitor their own company with sample jobs. No sign-up needed."""
+    try:
+        user = create_demo(db)
+    except TooManyDemos:
+        raise HTTPException(429, "The demo is full today. Try again tomorrow.") from None
     set_session_cookie(response, user.id)
     return user_out(user)
 

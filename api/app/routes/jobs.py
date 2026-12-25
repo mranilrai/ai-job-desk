@@ -68,6 +68,8 @@ def get_job(job_id: int, user: SignedIn, db: Db) -> Job:
 def edit_job(job_id: int, body: JobFields, user: SignedIn, db: Db) -> Job:
     job = find_open_job(db, user, job_id)
     changes = body.model_dump(exclude_unset=True)
+    if "address" in changes and changes["address"] != job.address:
+        job.lat = job.lng = None  # the old pin is no longer right
     for name, value in changes.items():
         setattr(job, name, value)
     # A person has now looked at these fields, so they are no longer unclear.

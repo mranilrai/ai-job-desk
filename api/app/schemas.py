@@ -35,6 +35,7 @@ class UserOut(BaseModel):
     id: int
     email: str
     company_name: str
+    is_demo: bool
 
 
 class JobFields(BaseModel):
@@ -70,6 +71,8 @@ class JobOut(BaseModel):
     problem: str | None
     urgency: str | None
     preferred_visit: str | None
+    lat: float | None
+    lng: float | None
     unclear_fields: list[str]
     decided_by: int | None
     decided_at: datetime | None

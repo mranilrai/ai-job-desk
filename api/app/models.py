@@ -3,7 +3,7 @@
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import DateTime, ForeignKey, LargeBinary, String, Text, func
+from sqlalchemy import DateTime, ForeignKey, LargeBinary, String, Text, false, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -21,6 +21,8 @@ class Company(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(200))
+    # A demo company belongs to one visitor and is deleted after a day.
+    is_demo: Mapped[bool] = mapped_column(default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -55,6 +57,10 @@ class Job(Base):
     problem: Mapped[str | None] = mapped_column(Text)
     urgency: Mapped[str | None] = mapped_column(String(20))
     preferred_visit: Mapped[str | None] = mapped_column(String(200))
+
+    # Where the address is on the map. Empty until it is known.
+    lat: Mapped[float | None]
+    lng: Mapped[float | None]
 
     # Names of the fields a person must check before the job can be approved.
     unclear_fields: Mapped[list[str]] = mapped_column(JSONB, default=list)

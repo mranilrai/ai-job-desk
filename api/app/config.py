@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     # Each file read costs money, so both limits count the last 24 hours.
     daily_reads_per_company: int = 20
     daily_reads_total: int = 100
+    daily_reads_per_demo: int = 3
+    max_demos_per_day: int = 200
 
 
 settings = Settings()

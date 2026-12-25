@@ -1,4 +1,4 @@
-# How the API works
+# How the code works
 
 For a reader who knows Node.js.
 
@@ -35,6 +35,16 @@ For a reader who knows Node.js.
 6. The job is saved as "needs review" with the original file. It cannot be approved until a person
    has checked every flagged field.
 
+## The dashboard (`web/`)
+
+- `app/page.tsx` is the start page, `app/jobs/page.tsx` the list and map, and
+  `app/jobs/[id]/page.tsx` the review screen.
+- `lib/api.ts` is the only place that calls the API. It turns errors into messages for people.
+- The browser only talks to the dashboard. Next.js passes `/api/...` on to FastAPI
+  (`next.config.ts`), so the sign-in cookie works without cross-site rules.
+- On the review screen, edits stay in the browser until they are saved. "Approve job" saves them
+  first, then approves. The API checks the rules again, so the screen cannot skip them.
+
 ## Design choices
 
 - **Argon2 for passwords:** slow on purpose, so a stolen database is hard to crack.
@@ -52,6 +62,8 @@ For a reader who knows Node.js.
   would run out.
 - **Tests use a stand-in for Claude:** they are free and give the same answer each time. Accuracy
   is measured separately, with the real Claude, in `evals/`.
+- **A private demo for each visitor:** one shared demo would show strangers each other's uploads.
+  Old demos are deleted when a new one starts.
 
 ## Known limits
 
@@ -59,3 +71,4 @@ For a reader who knows Node.js.
 - There is no limit on sign-in attempts yet. Add one before going live.
 - Files are kept in the database for now. Move them to S3 when the app goes to AWS.
 - iPhone HEIC photos are refused with a clear message.
+- Only the sample jobs have a place on the map. New addresses are not looked up yet.

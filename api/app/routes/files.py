@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/jobs", tags=["files"])
 log = logging.getLogger(__name__)
 
 
-def start_read(db: Session, company_id: int) -> FileRead:
+def start_read(db: Session, company_id: int, my_limit: int) -> FileRead:
     """Counts this read before it happens, so failed reads count too."""
     # One at a time here, so uploads at the same moment cannot slip past the limit.
     db.execute(text("SELECT pg_advisory_xact_lock(1)"))
@@ -27,7 +27,7 @@ def start_read(db: Session, company_id: int) -> FileRead:
     mine = db.scalar(
         select(func.count(FileRead.id)).where(recent, FileRead.company_id == company_id)
     )
-    if mine >= settings.daily_reads_per_company or total >= settings.daily_reads_total:
+    if mine >= my_limit or total >= settings.daily_reads_total:
         raise HTTPException(429, "Today's limit for reading files is reached.")
     read = FileRead(company_id=company_id)
     db.add(read)
@@ -44,7 +44,9 @@ def create_job_from_file(file: UploadFile, user: SignedIn, db: Db) -> Job:
     if settings.anthropic_api_key is None:
         raise HTTPException(503, "Reading files is not set up. Add a Claude API key.")
 
-    read = start_read(db, user.company_id)
+    demo = user.company.is_demo
+    limit = settings.daily_reads_per_demo if demo else settings.daily_reads_per_company
+    read = start_read(db, user.company_id, limit)
     problem = None
     try:
         result = reader.read_file(checked.claude_block)

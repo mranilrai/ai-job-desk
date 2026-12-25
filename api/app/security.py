@@ -5,7 +5,7 @@ from typing import Annotated
 
 import jwt
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerifyMismatchError
 from fastapi import Cookie, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
@@ -26,7 +26,7 @@ def hash_password(password: str) -> str:
 def password_matches(password: str, password_hash: str | None) -> bool:
     try:
         hasher.verify(password_hash or DUMMY_HASH, password)
-    except VerifyMismatchError:
+    except (VerifyMismatchError, InvalidHashError):
         return False
     return password_hash is not None
 
